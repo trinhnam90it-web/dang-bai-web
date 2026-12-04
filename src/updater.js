@@ -46,7 +46,7 @@ async function githubFetch(url, accept) {
     throw new Error(
       process.env.GITHUB_TOKEN
         ? "GitHub từ chối truy cập: mã GITHUB_TOKEN sai, hết hạn hoặc không có quyền đọc kho."
-        : "Không đọc được kho GitHub. Nếu kho đang để Riêng tư (Private), hãy thêm GITHUB_TOKEN vào file .env (xem HUONG-DAN-CAI-DAT.md).",
+        : "Không đọc được kho GitHub. Nếu kho đang để Riêng tư (Private), hãy thêm GITHUB_TOKEN vào file .env (xem README.md).",
     );
   }
   if (res.status === 403 || res.status === 429) {

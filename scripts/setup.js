@@ -63,7 +63,7 @@ console.log("\n2) Khóa API Claude để dùng tính năng AI viết bài (lấy
 console.log("   Chưa có thì nhấn Enter để bỏ qua, sau này thêm vào file .env cũng được.");
 const anthropicKey = await ask("   ANTHROPIC_API_KEY", existing.ANTHROPIC_API_KEY);
 console.log("\n3) Mã GitHub để tự cập nhật (CHỈ cần nếu kho GitHub đang để Riêng tư - Private).");
-console.log("   Xem cách lấy trong file HUONG-DAN-CAI-DAT. Không cần thì nhấn Enter.");
+console.log("   Kho đang để Công khai (Public) thì nhấn Enter để bỏ qua.");
 const githubToken = await ask("   GITHUB_TOKEN", existing.GITHUB_TOKEN);
 rl.close();
 

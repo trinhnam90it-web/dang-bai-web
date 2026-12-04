@@ -56,7 +56,7 @@ jobs:
             echo "## Cách cài đặt"
             echo "1. Tải file **dang-bai-web-v$VERSION.zip** ở mục Assets bên dưới."
             echo "2. Giải nén, mở thư mục và bấm đúp **CAI-DAT.bat**."
-            echo "3. Hướng dẫn chi tiết: [HUONG-DAN-CAI-DAT.md](https://github.com/${{ github.repository }}/blob/main/HUONG-DAN-CAI-DAT.md)"
+            echo "3. Hướng dẫn chi tiết: mở file **HUONG-DAN-CAI-DAT.html** trong thư mục vừa giải nén (bấm đúp để mở bằng trình duyệt)."
             echo
             echo "Máy đã cài bản cũ: mở phần mềm, vào tab **Cập nhật** và bấm **Cập nhật ngay**."
             echo

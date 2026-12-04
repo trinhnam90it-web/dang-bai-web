@@ -12,7 +12,7 @@ Phần mềm soạn bài (tự viết hoặc nhờ AI viết) rồi **đăng cù
 
 ## Cài đặt (Windows)
 
-**Người mới: xem hướng dẫn từng bước trong [HUONG-DAN-CAI-DAT.md](HUONG-DAN-CAI-DAT.md).**
+**Người mới: mở file `HUONG-DAN-CAI-DAT.html` (có sẵn trong file zip) bằng trình duyệt để xem hướng dẫn từng bước.**
 
 Tóm tắt:
 
@@ -24,7 +24,8 @@ Tóm tắt:
 
 - Phiên bản hiện tại nằm trong `package.json` (`version`). Lịch sử thay đổi xem ở [CHANGELOG.md](CHANGELOG.md).
 - Phần mềm so phiên bản đang chạy với `package.json` trên nhánh `main` của kho GitHub (`updateSource` trong `package.json`). Có bản mới thì báo và cho phép bấm **Cập nhật ngay**. Khi cập nhật, phần mềm sao lưu bản cũ vào `backups/`, giữ nguyên `.env` và `data/`, rồi tự khởi động lại.
-- Kho để Private thì cần `GITHUB_TOKEN` (chỉ quyền đọc) trong `.env`.
+- Kho để Private thì cần `GITHUB_TOKEN` trong `.env`: tạo tại https://github.com/settings/personal-access-tokens/new, chọn đúng kho này, quyền **Contents: Read-only**.
+- Mỗi khi `version` trên `main` thay đổi, GitHub Actions (`.github/workflows/release.yml`) tự đóng gói file zip và tạo bản phát hành ở mục Releases.
 - Phát hành bản mới: tăng `version`, ghi `CHANGELOG.md`, đưa code lên `main`. Chạy `npm run build` để tạo file zip trong `dist/`.
 
 ## Lấy "Mật khẩu ứng dụng" WordPress

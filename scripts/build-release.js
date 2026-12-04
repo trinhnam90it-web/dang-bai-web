@@ -9,7 +9,7 @@ const ROOT = "dang-bai-web";
 const INCLUDE = [
   "CAI-DAT.bat",
   "Chay-phan-mem.bat",
-  "HUONG-DAN-CAI-DAT.md",
+  "HUONG-DAN-CAI-DAT.html",
   "README.md",
   "CHANGELOG.md",
   ".env.example",
@@ -41,11 +41,6 @@ for (const item of INCLUDE) {
   if (!fs.existsSync(item)) throw new Error(`Thiếu file ${item}`);
   addPath(zip, item);
 }
-// Bản hướng dẫn dạng .txt để mở bằng Notepad
-zip.addFile(
-  `${ROOT}/HUONG-DAN-CAI-DAT.txt`,
-  Buffer.from(fs.readFileSync("HUONG-DAN-CAI-DAT.md", "utf8").replace(/\r?\n/g, "\r\n"), "utf8"),
-);
 
 fs.mkdirSync("dist", { recursive: true });
 const out = path.join("dist", `dang-bai-web-v${pkg.version}.zip`);

@@ -3,6 +3,11 @@
 Mỗi lần phát hành bản mới: tăng số "version" trong package.json và ghi thay đổi lên đầu danh sách dưới đây.
 Phần mềm đã cài sẽ hiển thị phần ghi chú này khi báo có bản mới.
 
+## 1.0.1 - 2026-12-04
+
+- Hướng dẫn cài đặt mới dạng trang web (HUONG-DAN-CAI-DAT.html), mở bằng trình duyệt.
+- Tự động tạo bản phát hành kèm file cài đặt trên GitHub.
+
 ## 1.0.0 - 2026-12-04
 
 - Phiên bản đầu tiên.
