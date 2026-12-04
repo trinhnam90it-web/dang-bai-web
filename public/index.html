@@ -134,7 +134,11 @@
               <input name="username" required autocomplete="off" />
             </label>
             <label>Mật khẩu ứng dụng *
-              <input name="appPassword" required type="password" autocomplete="new-password" placeholder="xxxx xxxx xxxx xxxx xxxx xxxx" />
+              <span class="pw-wrap">
+                <input name="appPassword" id="app-password" required type="password" autocomplete="new-password" placeholder="xxxx xxxx xxxx xxxx xxxx xxxx" />
+                <button type="button" class="pw-toggle" id="pw-toggle" title="Hiện / ẩn mật khẩu">👁 Hiện</button>
+              </span>
+              <span class="hint">KHÔNG phải mật khẩu đăng nhập WordPress. Là dãy 24 ký tự tạo trong Hồ sơ → Mật khẩu ứng dụng.</span>
             </label>
           </div>
           <button type="submit" class="primary">Kiểm tra &amp; lưu</button>

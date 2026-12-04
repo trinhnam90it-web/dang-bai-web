@@ -114,6 +114,20 @@ td a { color: #1d4ed8; word-break: break-all; }
 .ok { color: #15803d; }
 .err { color: #b91c1c; }
 .hidden { display: none !important; }
+.pw-wrap { position: relative; display: block; }
+.pw-wrap input { padding-right: 84px; }
+.pw-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-40%);
+  background: #f1f5f9;
+  border: 1px solid #cbd2d9;
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 13px;
+}
+label .hint { display: block; margin-top: 4px; }
 #publish-results { margin-top: 16px; }
 #publish-results div { padding: 6px 0; }
 

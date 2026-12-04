@@ -5,11 +5,18 @@ function esc(s) {
 }
 
 async function api(path, options = {}) {
-  const res = await fetch(path, {
-    ...options,
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
+  let res;
+  try {
+    res = await fetch(path, {
+      ...options,
+      headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+      body: options.body ? JSON.stringify(options.body) : undefined,
+    });
+  } catch {
+    throw new Error(
+      "Mất kết nối với phần mềm: cửa sổ đen đã bị đóng hoặc phần mềm đã dừng. Hãy mở lại bằng biểu tượng \"Dang bai web\" trên Desktop rồi tải lại trang.",
+    );
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `Lỗi ${res.status}`);
   return data;
@@ -195,9 +202,28 @@ $("#sites-table").addEventListener("click", async (e) => {
   }
 });
 
+$("#pw-toggle").addEventListener("click", () => {
+  const input = $("#app-password");
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  $("#pw-toggle").textContent = show ? "🙈 Ẩn" : "👁 Hiện";
+});
+
+// Mật khẩu ứng dụng WordPress luôn là 24 chữ/số, chia 6 nhóm 4 ký tự.
+const APP_PASSWORD_RE = /^[A-Za-z0-9]{4}( ?[A-Za-z0-9]{4}){5}$/;
+
 $("#site-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const msg = $("#site-msg");
+  const pw = $("#app-password").value.trim();
+  if (!APP_PASSWORD_RE.test(pw)) {
+    setMsg(
+      msg,
+      "Đây có vẻ là mật khẩu đăng nhập thường, không phải Mật khẩu ứng dụng. Bấm \"Lấy Mật khẩu ứng dụng ở đâu?\" bên dưới để tạo (dạng: abcd EFGH 1234 ijkl MNOP 5678).",
+      false,
+    );
+    return;
+  }
   const btn = e.target.querySelector("button");
   btn.disabled = true;
   setMsg(msg, "Đang kiểm tra kết nối...", true);

@@ -3,6 +3,12 @@
 Mỗi lần phát hành bản mới: tăng số "version" trong package.json và ghi thay đổi lên đầu danh sách dưới đây.
 Phần mềm đã cài sẽ hiển thị phần ghi chú này khi báo có bản mới.
 
+## 1.0.4 - 2026-12-04
+
+- Thêm nút Hiện / Ẩn mật khẩu ứng dụng khi thêm website.
+- Báo ngay khi nhập nhầm mật khẩu đăng nhập thường thay vì Mật khẩu ứng dụng.
+- Thông báo dễ hiểu khi phần mềm bị tắt (thay cho lỗi "Failed to fetch").
+
 ## 1.0.3 - 2026-12-04
 
 - Bộ cài báo lỗi và dừng lại khi cài thư viện thất bại, thay vì chạy tiếp.
