@@ -12,25 +12,20 @@ Phần mềm soạn bài (tự viết hoặc nhờ AI viết) rồi **đăng cù
 
 ## Cài đặt (Windows)
 
-1. Cài **Node.js** bản LTS (20 trở lên) tại https://nodejs.org
-2. Tải code về: bấm nút **Code → Download ZIP** trên GitHub rồi giải nén, hoặc dùng `git clone`.
-3. Mở thư mục vừa giải nén, bấm vào thanh địa chỉ, gõ `cmd` rồi Enter để mở cửa sổ lệnh tại đó.
-4. Cài thư viện:
+**Người mới: xem hướng dẫn từng bước trong [HUONG-DAN-CAI-DAT.md](HUONG-DAN-CAI-DAT.md).**
 
-   ```bash
-   npm install
-   ```
+Tóm tắt:
 
-5. Sao chép file `.env.example` thành file `.env`, mở bằng Notepad và điền:
-   - `APP_PASSWORD`: mật khẩu để vào phần mềm.
-   - `ANTHROPIC_API_KEY`: khóa API Claude (lấy tại https://platform.claude.com). Bỏ trống nếu không dùng AI.
-6. Chạy phần mềm:
+1. Tải file `dang-bai-web-vX.Y.Z.zip` ở mục **Releases**, rồi giải nén.
+2. Bấm đúp **CAI-DAT.bat**. File này tự cài Node.js nếu thiếu, cài thư viện, hỏi mật khẩu và tạo biểu tượng trên Desktop.
+3. Mở phần mềm bằng biểu tượng **"Dang bai web"** trên Desktop.
 
-   ```bash
-   npm start
-   ```
+## Phiên bản và cập nhật
 
-7. Mở trình duyệt vào **http://localhost:3000**. Khi được hỏi đăng nhập, gõ tên bất kỳ và mật khẩu là `APP_PASSWORD`.
+- Phiên bản hiện tại nằm trong `package.json` (`version`). Lịch sử thay đổi xem ở [CHANGELOG.md](CHANGELOG.md).
+- Phần mềm so phiên bản đang chạy với `package.json` trên nhánh `main` của kho GitHub (`updateSource` trong `package.json`). Có bản mới thì báo và cho phép bấm **Cập nhật ngay**. Khi cập nhật, phần mềm sao lưu bản cũ vào `backups/`, giữ nguyên `.env` và `data/`, rồi tự khởi động lại.
+- Kho để Private thì cần `GITHUB_TOKEN` (chỉ quyền đọc) trong `.env`.
+- Phát hành bản mới: tăng `version`, ghi `CHANGELOG.md`, đưa code lên `main`. Chạy `npm run build` để tạo file zip trong `dist/`.
 
 ## Lấy "Mật khẩu ứng dụng" WordPress
 
@@ -53,5 +48,9 @@ server.js          Máy chủ web + các API
 src/wordpress.js   Kết nối và đăng bài lên WordPress REST API
 src/ai.js          AI viết bài (Claude API)
 src/storage.js     Lưu danh sách web và lịch sử (thư mục data/)
+src/updater.js     Kiểm tra phiên bản và tự cập nhật từ GitHub
+scripts/           Cài đặt (.env) và đóng gói file zip
+CAI-DAT.bat        Bộ cài đặt cho Windows
+Chay-phan-mem.bat  Mở phần mềm (tự khởi động lại sau khi cập nhật)
 public/            Giao diện (HTML, CSS, JS)
 ```

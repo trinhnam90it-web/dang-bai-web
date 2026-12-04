@@ -1,0 +1,15 @@
+# Nhật ký thay đổi
+
+Mỗi lần phát hành bản mới: tăng số "version" trong package.json và ghi thay đổi lên đầu danh sách dưới đây.
+Phần mềm đã cài sẽ hiển thị phần ghi chú này khi báo có bản mới.
+
+## 1.0.0 - 2026-12-04
+
+- Phiên bản đầu tiên.
+- Quản lý nhiều website WordPress (kết nối bằng Mật khẩu ứng dụng).
+- Soạn bài với trình soạn thảo, tự lưu bản nháp.
+- AI viết bài (Claude): theo chủ đề, từ khóa SEO, độ dài, giọng văn.
+- Đăng ngay / hẹn giờ / lưu nháp lên nhiều web cùng lúc, kèm thẻ và chuyên mục.
+- Lịch sử đăng bài.
+- Kiểm tra phiên bản và tự cập nhật từ GitHub.
+- Bộ cài đặt cho Windows (CAI-DAT.bat) và biểu tượng mở nhanh trên Desktop.

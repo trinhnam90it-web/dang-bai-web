@@ -4,6 +4,8 @@ import express from "express";
 import * as store from "./src/storage.js";
 import { testConnection, createPost, listCategories, normalizeUrl } from "./src/wordpress.js";
 import { writeArticle, aiAvailable, describeAiError } from "./src/ai.js";
+import { checkForUpdate, applyUpdate, currentVersion, RESTART_EXIT_CODE } from "./src/updater.js";
+import { exec } from "node:child_process";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -40,9 +42,32 @@ const wrap = (fn) => (req, res) =>
   });
 
 // ---- Thông tin chung ----
-app.get("/api/status", (req, res) => {
-  res.json({ aiAvailable: aiAvailable() });
-});
+app.get(
+  "/api/status",
+  wrap(async (req, res) => {
+    res.json({ aiAvailable: aiAvailable(), version: await currentVersion() });
+  }),
+);
+
+// ---- Phiên bản & cập nhật ----
+app.get(
+  "/api/update/check",
+  wrap(async (req, res) => {
+    res.json(await checkForUpdate());
+  }),
+);
+
+app.post(
+  "/api/update/apply",
+  wrap(async (req, res) => {
+    const result = await applyUpdate();
+    res.json(result);
+    if (result.autoRestart) {
+      // Trình khởi động (Chay-phan-mem.bat) thấy mã thoát này sẽ tự chạy lại phần mềm.
+      setTimeout(() => process.exit(RESTART_EXIT_CODE), 500);
+    }
+  }),
+);
 
 // ---- Quản lý website ----
 app.get(
@@ -167,8 +192,14 @@ app.get(
   }),
 );
 
-app.listen(PORT, HOST, () => {
-  console.log(`Phần mềm đăng bài đang chạy tại: http://${HOST === "0.0.0.0" ? "localhost" : HOST}:${PORT}`);
+app.listen(PORT, HOST, async () => {
+  const url = `http://${HOST === "0.0.0.0" || HOST === "127.0.0.1" ? "localhost" : HOST}:${PORT}`;
+  console.log(`Đăng bài web phiên bản ${await currentVersion()}`);
+  console.log(`Phần mềm đang chạy tại: ${url}  (đóng cửa sổ này để tắt phần mềm)`);
+  if (process.env.OPEN_BROWSER === "1") {
+    const cmd = process.platform === "win32" ? `start "" "${url}"` : process.platform === "darwin" ? `open "${url}"` : `xdg-open "${url}"`;
+    exec(cmd, () => {});
+  }
   if (!APP_PASSWORD) console.warn("CẢNH BÁO: chưa đặt APP_PASSWORD trong .env - ai truy cập được máy này đều dùng được phần mềm.");
   if (!aiAvailable()) console.warn("Chưa có ANTHROPIC_API_KEY - tính năng AI viết bài đang tắt.");
 });

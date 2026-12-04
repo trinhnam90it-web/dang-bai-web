@@ -31,6 +31,10 @@ document.querySelectorAll(".tab").forEach((btn) => {
   });
 });
 
+function openTab(name) {
+  document.querySelector(`.tab[data-tab="${name}"]`).click();
+}
+
 // ---------------- Trình soạn thảo ----------------
 const editor = $("#editor");
 const htmlEditor = $("#html-editor");
@@ -281,11 +285,74 @@ async function loadHistory() {
     .join("");
 }
 
+// ---------------- Cập nhật ----------------
+async function checkUpdate({ silent = false } = {}) {
+  const msg = $("#update-msg");
+  if (!silent) setMsg(msg, "Đang kiểm tra...", true);
+  try {
+    const info = await api("/api/update/check");
+    $("#current-version").textContent = info.current;
+    $("#latest-version").textContent = info.latest;
+    $("#update-btn").classList.toggle("hidden", !info.hasUpdate);
+    $("#update-dot").classList.toggle("hidden", !info.hasUpdate);
+    $("#update-banner").classList.toggle("hidden", !info.hasUpdate);
+    $("#banner-version").textContent = info.latest;
+    $("#update-notes").textContent = info.notes || "";
+    $("#update-notes").classList.toggle("hidden", !(info.hasUpdate && info.notes));
+    if (!silent) setMsg(msg, info.hasUpdate ? `Có bản mới ${info.latest}!` : "Bạn đang dùng bản mới nhất.", true);
+  } catch (err) {
+    if (!silent) setMsg(msg, err.message, false);
+  }
+}
+
+$("#check-btn").addEventListener("click", () => checkUpdate());
+$("#banner-open").addEventListener("click", () => openTab("update"));
+
+$("#update-btn").addEventListener("click", async () => {
+  if (!confirm("Cập nhật lên phiên bản mới? Phần mềm sẽ tự khởi động lại.")) return;
+  const msg = $("#update-msg");
+  const btn = $("#update-btn");
+  btn.disabled = true;
+  setMsg(msg, "Đang tải và cài bản mới, vui lòng không tắt phần mềm (1-3 phút)...", true);
+  try {
+    const result = await api("/api/update/apply", { method: "POST" });
+    if (result.autoRestart) {
+      setMsg(msg, `Đã cập nhật lên ${result.to}. Đang khởi động lại...`, true);
+      waitForRestart();
+    } else {
+      setMsg(msg, `Đã cập nhật lên ${result.to}. Hãy tắt cửa sổ phần mềm và mở lại để dùng bản mới.`, true);
+    }
+  } catch (err) {
+    setMsg(msg, err.message, false);
+    btn.disabled = false;
+  }
+});
+
+function waitForRestart() {
+  let tries = 0;
+  const timer = setInterval(async () => {
+    tries++;
+    try {
+      await api("/api/status");
+      clearInterval(timer);
+      location.reload();
+    } catch {
+      if (tries > 60) {
+        clearInterval(timer);
+        setMsg($("#update-msg"), "Phần mềm chưa tự mở lại. Hãy mở lại bằng biểu tượng trên màn hình.", false);
+      }
+    }
+  }, 2000);
+}
+
 // ---------------- Khởi động ----------------
 (async () => {
   loadDraft();
   try {
     const status = await api("/api/status");
+    $("#version-badge").textContent = `Phiên bản ${status.version}`;
+    $("#current-version").textContent = status.version;
+    checkUpdate({ silent: true });
     if (!status.aiAvailable) {
       $("#ai-off").classList.remove("hidden");
       $("#ai-btn").disabled = true;

@@ -5,7 +5,9 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "setup": "node scripts/setup.js",
+    "build": "node scripts/build-release.js"
   },
   "engines": {
     "node": ">=20"
@@ -14,7 +16,12 @@
   "private": true,
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
+    "adm-zip": "^0.6.1",
     "dotenv": "^18.0.10",
     "express": "^4.22.3"
+  },
+  "updateSource": {
+    "repo": "trinhnam90it-web/dang-bai-web",
+    "branch": "main"
   }
 }

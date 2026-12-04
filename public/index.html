@@ -13,8 +13,15 @@
       <button class="tab active" data-tab="compose">Soạn &amp; đăng bài</button>
       <button class="tab" data-tab="sites">Website</button>
       <button class="tab" data-tab="history">Lịch sử</button>
+      <button class="tab" data-tab="update">Cập nhật <span id="update-dot" class="dot hidden"></span></button>
     </nav>
+    <span id="version-badge" class="version"></span>
   </header>
+
+  <div id="update-banner" class="banner hidden">
+    Đã có phiên bản mới <b id="banner-version"></b>.
+    <button class="small" id="banner-open">Xem &amp; cập nhật</button>
+  </div>
 
   <main>
     <!-- ============ SOẠN & ĐĂNG ============ -->
@@ -162,6 +169,20 @@
           <thead><tr><th>Thời gian</th><th>Bài viết</th><th>Website</th><th>Kết quả</th></tr></thead>
           <tbody></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- ============ CẬP NHẬT ============ -->
+    <section id="tab-update" class="panel">
+      <div class="card">
+        <h3>Phiên bản phần mềm</h3>
+        <p>Phiên bản đang dùng: <b id="current-version">...</b></p>
+        <p>Phiên bản mới nhất: <b id="latest-version">chưa kiểm tra</b></p>
+        <button class="primary" id="check-btn">Kiểm tra cập nhật</button>
+        <button class="primary hidden" id="update-btn">Cập nhật ngay</button>
+        <span id="update-msg" class="msg"></span>
+        <pre id="update-notes" class="notes hidden"></pre>
+        <p class="hint">Khi cập nhật, phần mềm tự sao lưu bản cũ vào thư mục <code>backups</code>. Danh sách website, lịch sử và file <code>.env</code> được giữ nguyên.</p>
       </div>
     </section>
   </main>
