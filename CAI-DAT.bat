@@ -9,6 +9,19 @@ echo      CAI DAT PHAN MEM DANG BAI WEB
 echo ==================================================
 echo.
 
+rem ---- Kiem tra vi tri thu muc ----
+echo "%~dp0" | findstr /i /c:"My Drive" /c:"Google Drive" /c:"OneDrive" /c:"Dropbox" >nul
+if not errorlevel 1 (
+  echo CANH BAO: Thu muc phan mem dang nam trong Google Drive / OneDrive / Dropbox:
+  echo   "%~dp0"
+  echo Cac thu muc dong bo nay lam hong qua trinh cai dat.
+  echo Hay chep thu muc dang-bai-web sang o C, vi du C:\dang-bai-web
+  echo roi chay lai CAI-DAT.bat trong thu muc moi.
+  echo.
+  pause
+  exit /b 1
+)
+
 rem ---- Buoc 1: kiem tra Node.js ----
 call :find_node
 if not errorlevel 1 goto :node_ready
@@ -43,13 +56,18 @@ for /f "delims=" %%v in ('node -v') do echo [1/4] Da co Node.js %%v
 rem ---- Buoc 2: cai thu vien ----
 echo [2/4] Dang cai thu vien (can mang Internet, 1-3 phut)...
 call npm install --omit=dev --no-audit --no-fund
-if errorlevel 1 (
+if not errorlevel 1 if exist "node_modules\express\package.json" if exist "node_modules\@anthropic-ai\sdk\package.json" goto :deps_ok
+(
   echo.
-  echo LOI: Cai thu vien that bai. Kiem tra mang Internet roi chay lai CAI-DAT.bat
+  echo LOI: Cai thu vien that bai.
+  echo  - Kiem tra mang Internet.
+  echo  - Thu muc phan mem khong duoc nam trong Google Drive / OneDrive.
+  echo Sau do chay lai CAI-DAT.bat
   pause
   exit /b 1
 )
 
+:deps_ok
 rem ---- Buoc 3: thong tin cau hinh ----
 echo [3/4] Thiet lap thong tin...
 node scripts\setup.js

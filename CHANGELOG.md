@@ -3,6 +3,12 @@
 Mỗi lần phát hành bản mới: tăng số "version" trong package.json và ghi thay đổi lên đầu danh sách dưới đây.
 Phần mềm đã cài sẽ hiển thị phần ghi chú này khi báo có bản mới.
 
+## 1.0.3 - 2026-12-04
+
+- Bộ cài báo lỗi và dừng lại khi cài thư viện thất bại, thay vì chạy tiếp.
+- Cảnh báo khi thư mục phần mềm nằm trong Google Drive / OneDrive / Dropbox (gây lỗi cài đặt).
+- Hướng dẫn cài đặt bổ sung lưu ý này.
+
 ## 1.0.2 - 2026-12-04
 
 - Sửa lỗi bộ cài không tự cài được Node.js trên máy không có winget: nay tự tải và cài Node.js từ nodejs.org.

@@ -1,6 +1,6 @@
 {
   "name": "dang-bai-web",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Phần mềm soạn bài (tự viết hoặc nhờ AI) và đăng tự động lên nhiều website WordPress",
   "type": "module",
   "main": "server.js",

@@ -162,7 +162,7 @@
           <li>Chọn nơi lưu cố định, ví dụ <code>C:\dang-bai-web</code> hoặc <code>D:\dang-bai-web</code>.</li>
           <li>Bấm <b class="btn">Extract</b>.</li>
         </ol>
-        <div class="warn">Không để trong thư mục Downloads hay Desktop vì dễ bị xóa nhầm.</div>
+        <div class="warn">Không để trong thư mục Downloads hay Desktop vì dễ bị xóa nhầm.<br><b>Không để trong Google Drive, OneDrive hoặc Dropbox</b> (ví dụ <code>G:\My Drive\...</code>): các thư mục đồng bộ này làm hỏng quá trình cài đặt.</div>
       </div>
     </div>
 
@@ -281,6 +281,7 @@
     <h2>Phần 5. Xử lý lỗi thường gặp</h2>
     <table>
       <tr><th>Hiện tượng</th><th>Cách xử lý</th></tr>
+      <tr><td>Lúc cài báo chữ đỏ <code>npm error</code> (ví dụ EBADF)</td><td>Thư mục phần mềm đang nằm trong Google Drive / OneDrive. Giải nén lại vào <code>C:\dang-bai-web</code> rồi chạy lại <b>CAI-DAT.bat</b>.</td></tr>
       <tr><td>Bấm biểu tượng, cửa sổ đen hiện rồi tắt ngay</td><td>Chạy lại <b>CAI-DAT.bat</b></td></tr>
       <tr><td>Trình duyệt báo "Không thể truy cập trang web"</td><td>Kiểm tra cửa sổ đen còn mở không. Nếu đã đóng, mở lại phần mềm.</td></tr>
       <tr><td>Quên mật khẩu vào phần mềm</td><td>Mở file <b>.env</b> trong thư mục phần mềm bằng Notepad, xem hoặc sửa dòng <code>APP_PASSWORD=</code>, rồi mở lại phần mềm.</td></tr>
