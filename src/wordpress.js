@@ -1,10 +1,20 @@
 // Kết nối WordPress qua REST API (có sẵn trong mọi WordPress 5.6+),
 // xác thực bằng "Mật khẩu ứng dụng" (Application Password).
 
+// Chấp nhận mọi kiểu người dùng dán vào: "tenmien.com", "https://tenmien.com/wp-login.php",
+// "https://tenmien.com/wp-admin/post-new.php"... và trả về địa chỉ gốc của web.
 export function normalizeUrl(url) {
   let u = String(url || "").trim();
   if (!/^https?:\/\//i.test(u)) u = `https://${u}`;
-  return u.replace(/\/+$/, "");
+  try {
+    const parsed = new URL(u);
+    let path = parsed.pathname;
+    const wpPart = path.search(/\/(wp-login\.php|wp-admin|wp-json|wp-content|wp-includes|xmlrpc\.php|index\.php)(\/|$|\?)/i);
+    if (wpPart !== -1) path = path.slice(0, wpPart);
+    return `${parsed.protocol}//${parsed.host}${path}`.replace(/\/+$/, "");
+  } catch {
+    return u.replace(/\/+$/, "");
+  }
 }
 
 function authHeader(site) {
@@ -13,8 +23,17 @@ function authHeader(site) {
   return `Basic ${token}`;
 }
 
-async function wpRequest(site, endpoint, { method = "GET", body } = {}) {
-  const url = `${normalizeUrl(site.url)}/wp-json/wp/v2/${endpoint}`;
+// Hai kiểu địa chỉ REST API: /wp-json/... (thường dùng) và /?rest_route=... (khi web tắt đường dẫn đẹp).
+function apiUrls(site, endpoint) {
+  const base = normalizeUrl(site.url);
+  const [route, query] = endpoint.split("?");
+  return [
+    `${base}/wp-json/wp/v2/${route}${query ? `?${query}` : ""}`,
+    `${base}/?rest_route=/wp/v2/${route}${query ? `&${query}` : ""}`,
+  ];
+}
+
+async function callOnce(site, url, method, body) {
   let res;
   try {
     res = await fetch(url, {
@@ -28,29 +47,47 @@ async function wpRequest(site, endpoint, { method = "GET", body } = {}) {
       signal: AbortSignal.timeout(30_000),
     });
   } catch (err) {
-    throw new Error(`Không kết nối được tới ${site.url}: ${err.cause?.message || err.message}`);
+    throw new Error(`Không kết nối được tới ${normalizeUrl(site.url)}: ${err.cause?.message || err.message}`);
   }
-
   const text = await res.text();
-  let data;
+  let data = null;
   try {
     data = text ? JSON.parse(text) : null;
   } catch {
     data = null;
   }
+  return { res, text, data };
+}
+
+async function wpRequest(site, endpoint, { method = "GET", body } = {}) {
+  const [primary, fallback] = apiUrls(site, endpoint);
+  let { res, text, data } = await callOnce(site, primary, method, body);
+
+  // /wp-json không dùng được (404 hoặc trả về trang HTML) thì thử kiểu ?rest_route=
+  if ((res.status === 404 && data?.code !== "rest_post_invalid_id") || (res.ok && data === null)) {
+    const second = await callOnce(site, fallback, method, body);
+    if (second.data !== null) ({ res, text, data } = second);
+  }
 
   if (!res.ok) {
     const msg = data?.message || text.slice(0, 200) || res.statusText;
     if (res.status === 401 || res.status === 403) {
+      if (data?.code === "rest_not_logged_in") {
+        throw new Error(
+          "WordPress không nhận được thông tin đăng nhập. Kiểm tra lại tên đăng nhập và Mật khẩu ứng dụng; nếu đúng rồi thì máy chủ web hoặc plugin bảo mật đang chặn đăng nhập qua API (cần nhờ bên quản trị hosting mở).",
+        );
+      }
       throw new Error(`Sai tên đăng nhập hoặc mật khẩu ứng dụng (${res.status}): ${msg}`);
     }
     if (res.status === 404) {
-      throw new Error(`Không tìm thấy REST API của WordPress tại ${url}. Kiểm tra lại địa chỉ web.`);
+      throw new Error(`Không tìm thấy WordPress tại ${normalizeUrl(site.url)}. Kiểm tra lại địa chỉ web, hoặc REST API đang bị plugin tắt.`);
     }
     throw new Error(`WordPress báo lỗi ${res.status}: ${msg}`);
   }
   if (data === null) {
-    throw new Error(`Web ${site.url} không trả về dữ liệu WordPress hợp lệ.`);
+    throw new Error(
+      `Web ${normalizeUrl(site.url)} không trả về dữ liệu WordPress. Hãy nhập đúng địa chỉ trang chủ (ví dụ https://tenmien.com). Nếu đã đúng, có thể plugin bảo mật hoặc tường lửa (Cloudflare...) đang chặn.`,
+    );
   }
   return data;
 }

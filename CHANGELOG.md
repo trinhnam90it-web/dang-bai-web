@@ -3,6 +3,12 @@
 Mỗi lần phát hành bản mới: tăng số "version" trong package.json và ghi thay đổi lên đầu danh sách dưới đây.
 Phần mềm đã cài sẽ hiển thị phần ghi chú này khi báo có bản mới.
 
+## 1.0.5 - 2026-12-04
+
+- Tự bỏ các đuôi như /wp-login.php, /wp-admin khi dán địa chỉ web.
+- Tự thử cách kết nối dự phòng (?rest_route=) khi web tắt đường dẫn /wp-json.
+- Thông báo lỗi kết nối WordPress rõ ràng hơn.
+
 ## 1.0.4 - 2026-12-04
 
 - Thêm nút Hiện / Ẩn mật khẩu ứng dụng khi thêm website.

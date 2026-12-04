@@ -84,7 +84,7 @@ app.post(
     if (!url || !username || !appPassword) {
       throw new Error("Cần nhập đủ địa chỉ web, tên đăng nhập và mật khẩu ứng dụng.");
     }
-    const candidate = { name: name || url, url: normalizeUrl(url), username: username.trim(), appPassword };
+    const candidate = { name: name?.trim() || normalizeUrl(url).replace(/^https?:\/\//, ""), url: normalizeUrl(url), username: username.trim(), appPassword };
     const info = await testConnection(candidate); // kiểm tra trước khi lưu
     if (!info.canPublish) {
       throw new Error(`Tài khoản "${info.user}" không có quyền đăng bài trên web này.`);
