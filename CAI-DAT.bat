@@ -10,18 +10,29 @@ echo ==================================================
 echo.
 
 rem ---- Buoc 1: kiem tra Node.js ----
-where node >nul 2>nul
-if errorlevel 1 if exist "%ProgramFiles%\nodejs\node.exe" set "PATH=%ProgramFiles%\nodejs;%PATH%"
-where node >nul 2>nul
-if errorlevel 1 (
-  echo [1/4] Chua co Node.js. Dang tu dong cai Node.js...
-  where winget >nul 2>nul
-  if errorlevel 1 goto :manual_node
-  winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
-  set "PATH=%ProgramFiles%\nodejs;%PATH%"
-  where node >nul 2>nul
-  if errorlevel 1 goto :manual_node
-)
+call :find_node
+if not errorlevel 1 goto :node_ready
+
+echo [1/4] Chua co Node.js. Dang tu dong cai Node.js...
+where winget >nul 2>nul
+if errorlevel 1 goto :node_msi
+winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
+call :find_node
+if not errorlevel 1 goto :node_ready
+
+:node_msi
+echo.
+echo Dang tai bo cai Node.js tu nodejs.org (khoang 30 MB, vui long doi)...
+set "NODE_MSI=%TEMP%\nodejs-lts-x64.msi"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $v=(Invoke-RestMethod 'https://nodejs.org/dist/index.json' | Where-Object { $_.lts } | Select-Object -First 1).version; Write-Host ('Phien ban Node.js: ' + $v); Invoke-WebRequest ('https://nodejs.org/dist/' + $v + '/node-' + $v + '-x64.msi') -OutFile $env:NODE_MSI -UseBasicParsing"
+if errorlevel 1 goto :manual_node
+echo Dang cai Node.js... Neu Windows hoi quyen, hay bam Yes.
+msiexec /i "%NODE_MSI%" /passive /norestart
+del "%NODE_MSI%" >nul 2>nul
+call :find_node
+if errorlevel 1 goto :manual_node
+
+:node_ready
 node -e "process.exit(parseInt(process.versions.node)>=20?0:1)"
 if errorlevel 1 (
   echo Node.js tren may qua cu. Can ban 20 tro len.
@@ -68,8 +79,18 @@ exit /b 0
 echo.
 echo Khong tu cai duoc Node.js. Vui long cai thu cong:
 echo   1. Trang tai Node.js se tu mo ra.
-echo   2. Bam nut tai ban LTS, mo file vua tai va bam Next den khi xong.
+echo   2. Bam nut "Windows Installer (.msi)", mo file vua tai va bam Next den khi xong.
 echo   3. Chay lai file CAI-DAT.bat nay.
-start "" "https://nodejs.org/vi/download"
+start "" "https://nodejs.org/en/download"
 pause
+exit /b 1
+
+:find_node
+rem Tim node.exe (ke ca khi vua cai xong ma PATH chua cap nhat)
+where node >nul 2>nul
+if not errorlevel 1 exit /b 0
+if exist "%ProgramFiles%\nodejs\node.exe" (
+  set "PATH=%ProgramFiles%\nodejs;%PATH%"
+  exit /b 0
+)
 exit /b 1

@@ -3,6 +3,11 @@
 Mỗi lần phát hành bản mới: tăng số "version" trong package.json và ghi thay đổi lên đầu danh sách dưới đây.
 Phần mềm đã cài sẽ hiển thị phần ghi chú này khi báo có bản mới.
 
+## 1.0.2 - 2026-12-04
+
+- Sửa lỗi bộ cài không tự cài được Node.js trên máy không có winget: nay tự tải và cài Node.js từ nodejs.org.
+- Sửa link tải Node.js thủ công bị lỗi 404.
+
 ## 1.0.1 - 2026-12-04
 
 - Hướng dẫn cài đặt mới dạng trang web (HUONG-DAN-CAI-DAT.html), mở bằng trình duyệt.
