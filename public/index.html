@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đăng bài web</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Đăng bài web</h1>
+    <nav>
+      <button class="tab active" data-tab="compose">Soạn &amp; đăng bài</button>
+      <button class="tab" data-tab="sites">Website</button>
+      <button class="tab" data-tab="history">Lịch sử</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ SOẠN & ĐĂNG ============ -->
+    <section id="tab-compose" class="panel active">
+      <details id="ai-box" class="card">
+        <summary>✨ Nhờ AI viết bài</summary>
+        <p id="ai-off" class="hint hidden">Chưa cài ANTHROPIC_API_KEY trong file .env nên AI đang tắt.</p>
+        <form id="ai-form">
+          <label>Chủ đề bài viết *
+            <input name="topic" required placeholder="VD: 5 lưu ý khi chọn mua máy lọc nước cho gia đình" />
+          </label>
+          <label>Từ khóa SEO
+            <input name="keywords" placeholder="VD: máy lọc nước, máy lọc nước gia đình" />
+          </label>
+          <div class="row">
+            <label>Độ dài
+              <select name="length">
+                <option value="ngan">Ngắn (~500 từ)</option>
+                <option value="vua" selected>Vừa (~1000 từ)</option>
+                <option value="dai">Dài (~1800 từ)</option>
+              </select>
+            </label>
+            <label>Giọng văn
+              <select name="tone">
+                <option value="thân thiện, dễ hiểu">Thân thiện</option>
+                <option value="chuyên nghiệp, trang trọng">Chuyên nghiệp</option>
+                <option value="thuyết phục, bán hàng">Bán hàng</option>
+              </select>
+            </label>
+          </div>
+          <label>Yêu cầu thêm
+            <textarea name="notes" rows="2" placeholder="VD: nhắc đến thương hiệu ABC, kết bài kêu gọi gọi hotline"></textarea>
+          </label>
+          <button type="submit" class="primary" id="ai-btn">Viết bài</button>
+          <span id="ai-msg" class="msg"></span>
+        </form>
+      </details>
+
+      <div class="card">
+        <label>Tiêu đề *
+          <input id="title" placeholder="Tiêu đề bài viết" />
+        </label>
+
+        <label>Nội dung *</label>
+        <div class="toolbar">
+          <button type="button" data-cmd="formatBlock" data-val="h2">H2</button>
+          <button type="button" data-cmd="formatBlock" data-val="h3">H3</button>
+          <button type="button" data-cmd="formatBlock" data-val="p">Đoạn</button>
+          <button type="button" data-cmd="bold"><b>B</b></button>
+          <button type="button" data-cmd="italic"><i>I</i></button>
+          <button type="button" data-cmd="insertUnorderedList">• Danh sách</button>
+          <button type="button" data-cmd="createLink">🔗 Liên kết</button>
+          <button type="button" data-cmd="insertImage">🖼 Ảnh (link)</button>
+          <button type="button" id="toggle-html">&lt;/&gt; HTML</button>
+        </div>
+        <div id="editor" contenteditable="true"></div>
+        <textarea id="html-editor" class="hidden" rows="16"></textarea>
+
+        <label>Mô tả ngắn (excerpt)
+          <input id="excerpt" placeholder="Tóm tắt 1-2 câu (không bắt buộc)" />
+        </label>
+        <div class="row">
+          <label>Thẻ (tags)
+            <input id="tags" placeholder="cách nhau bằng dấu phẩy" />
+          </label>
+          <label>Chuyên mục
+            <input id="categories" placeholder="tên chuyên mục, cách nhau bằng dấu phẩy" />
+          </label>
+        </div>
+        <p class="hint">Chuyên mục phải trùng tên với chuyên mục đã có trên từng web; web nào không có thì bỏ qua. Thẻ chưa có sẽ được tạo mới.</p>
+      </div>
+
+      <div class="card">
+        <h3>Đăng lên website</h3>
+        <div id="site-checks"></div>
+        <p id="no-sites" class="hint hidden">Chưa có website nào. Vào tab <b>Website</b> để thêm.</p>
+
+        <div class="row">
+          <label>Cách đăng
+            <select id="status">
+              <option value="publish">Đăng ngay</option>
+              <option value="future">Hẹn giờ đăng</option>
+              <option value="draft">Lưu nháp trên web</option>
+            </select>
+          </label>
+          <label id="date-wrap" class="hidden">Ngày giờ đăng (giờ của web)
+            <input type="datetime-local" id="date" />
+          </label>
+        </div>
+        <button id="publish-btn" class="primary big">Đăng bài</button>
+        <div id="publish-results"></div>
+      </div>
+    </section>
+
+    <!-- ============ WEBSITE ============ -->
+    <section id="tab-sites" class="panel">
+      <div class="card">
+        <h3>Thêm website WordPress</h3>
+        <form id="site-form">
+          <div class="row">
+            <label>Tên gợi nhớ
+              <input name="name" placeholder="VD: Web bán hàng chính" />
+            </label>
+            <label>Địa chỉ web *
+              <input name="url" required placeholder="https://tenmien.com" />
+            </label>
+          </div>
+          <div class="row">
+            <label>Tên đăng nhập WordPress *
+              <input name="username" required autocomplete="off" />
+            </label>
+            <label>Mật khẩu ứng dụng *
+              <input name="appPassword" required type="password" autocomplete="new-password" placeholder="xxxx xxxx xxxx xxxx xxxx xxxx" />
+            </label>
+          </div>
+          <button type="submit" class="primary">Kiểm tra &amp; lưu</button>
+          <span id="site-msg" class="msg"></span>
+        </form>
+        <details class="hint">
+          <summary>Lấy "Mật khẩu ứng dụng" ở đâu?</summary>
+          <ol>
+            <li>Đăng nhập trang quản trị WordPress (tenmien.com/wp-admin).</li>
+            <li>Vào <b>Thành viên → Hồ sơ</b> (Users → Profile).</li>
+            <li>Kéo xuống mục <b>Mật khẩu ứng dụng</b> (Application Passwords), nhập tên "Dang bai web", bấm <b>Thêm</b>.</li>
+            <li>Sao chép dãy mật khẩu hiện ra và dán vào ô trên. Đây <b>không phải</b> mật khẩu đăng nhập thường.</li>
+          </ol>
+          <p>Web cần dùng HTTPS. Nếu không thấy mục này, có thể plugin bảo mật đang tắt REST API hoặc Application Passwords.</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>Danh sách website</h3>
+        <table id="sites-table">
+          <thead><tr><th>Tên</th><th>Địa chỉ</th><th>Tài khoản</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ LỊCH SỬ ============ -->
+    <section id="tab-history" class="panel">
+      <div class="card">
+        <h3>Lịch sử đăng bài</h3>
+        <table id="history-table">
+          <thead><tr><th>Thời gian</th><th>Bài viết</th><th>Website</th><th>Kết quả</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
