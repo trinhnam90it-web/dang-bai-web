@@ -28,6 +28,15 @@ Hướng dẫn đầy đủ cho người mới: **HUONG-DAN-CAI-DAT.html**, có 
 
 Cập nhật lên bản mới: trong phần mềm, vào tab **Cập nhật** và bấm **Cập nhật ngay**. Không cần cài lại.
 
+## Tính năng đăng bài tự động (từ bản 1.1.0)
+
+- Tab **Tự động**: mỗi ngày 1 bài cho mỗi web vào giờ đã chọn. Dùng từ khóa theo hàng đợi; hết thì AI tự chọn chủ đề (tránh trùng tiêu đề bài đã có). Chủ dự án chọn **đăng luôn**, không duyệt.
+- Báo cáo qua **email Gmail** (Mật khẩu ứng dụng của Google). Khóa AI và email nhập ở tab **Cài đặt**, lưu trong `data/settings.json`.
+- Chỉ chạy khi phần mềm đang mở. Có tùy chọn tự chạy khi bật Windows (lối tắt trong thư mục Startup, tham số `an` = không mở trình duyệt).
+- Code: `src/automation.js` (lịch + chạy), `src/ai.js` (`pickTopic`, `writeArticle`), `src/notify.js` (email), `src/settings.js`.
+- **CHƯA LÀM: đăng lên Google Maps (Google Business Profile).** Chủ dự án muốn có. Cần Google duyệt quyền dùng Business Profile API (đăng ký dự án Google Cloud + xin quyền), hoặc dùng dịch vụ trung gian. Hỏi lại chủ dự án trước khi làm.
+- Web chính: mubaohiemlion.com (mũ bảo hiểm thương hiệu Lion).
+
 ## Phát hành bản mới (việc của Claude)
 
 1. Sửa code, tăng `version` trong `package.json` và `package-lock.json`, ghi thay đổi lên đầu `CHANGELOG.md`.

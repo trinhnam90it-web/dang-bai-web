@@ -5,7 +5,13 @@ import * as store from "./src/storage.js";
 import { testConnection, createPost, listCategories, normalizeUrl } from "./src/wordpress.js";
 import { writeArticle, aiAvailable, describeAiError } from "./src/ai.js";
 import { checkForUpdate, applyUpdate, currentVersion, RESTART_EXIT_CODE } from "./src/updater.js";
-import { exec } from "node:child_process";
+import { exec, execFile } from "node:child_process";
+import os from "node:os";
+import path from "node:path";
+import fs from "node:fs";
+import { getSettings, saveSettings, publicSettings } from "./src/settings.js";
+import { sendEmail } from "./src/notify.js";
+import { getAutomation, updateAutomation, runAutomation, startScheduler } from "./src/automation.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -122,7 +128,7 @@ app.delete(
 // ---- AI viết bài ----
 app.post("/api/ai/write", async (req, res) => {
   if (!aiAvailable()) {
-    return res.status(400).json({ error: "Chưa cài ANTHROPIC_API_KEY trong file .env nên chưa dùng được AI." });
+    return res.status(400).json({ error: "Chưa có khóa AI. Vào tab Cài đặt để nhập khóa AI." });
   }
   const { topic, keywords, length, tone, notes } = req.body ?? {};
   if (!topic?.trim()) return res.status(400).json({ error: "Hãy nhập chủ đề bài viết." });
@@ -185,6 +191,86 @@ app.post(
   }),
 );
 
+// ---- Cài đặt ----
+app.get("/api/settings", (req, res) => {
+  res.json({ ...publicSettings(), autostart: autostartEnabled(), isWindows: process.platform === "win32" });
+});
+
+app.post(
+  "/api/settings",
+  wrap(async (req, res) => {
+    res.json(saveSettings(req.body ?? {}));
+  }),
+);
+
+app.post(
+  "/api/settings/test-email",
+  wrap(async (req, res) => {
+    await sendEmail(
+      "✅ Thử email từ phần mềm Đăng bài web",
+      "<p>Email báo cáo đã được cài đặt đúng. Từ nay phần mềm sẽ gửi báo cáo về địa chỉ này mỗi khi đăng bài tự động.</p>",
+    );
+    res.json({ ok: true });
+  }),
+);
+
+// ---- Tự khởi động cùng Windows ----
+const STARTUP_LINK = path.join(
+  process.env.APPDATA || os.homedir(),
+  "Microsoft",
+  "Windows",
+  "Start Menu",
+  "Programs",
+  "Startup",
+  "Dang bai web.lnk",
+);
+
+function autostartEnabled() {
+  return process.platform === "win32" && fs.existsSync(STARTUP_LINK);
+}
+
+app.post(
+  "/api/autostart",
+  wrap(async (req, res) => {
+    if (process.platform !== "win32") throw new Error("Chỉ hỗ trợ trên Windows.");
+    if (req.body?.enable) {
+      const bat = path.resolve("Chay-phan-mem.bat");
+      // WindowStyle 7 = thu nhỏ; tham số "an" = không tự mở trình duyệt khi bật máy
+      const ps = `$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:LNK); $s.TargetPath=$env:BAT; $s.Arguments='an'; $s.WorkingDirectory=$env:DIR; $s.WindowStyle=7; $s.IconLocation=$env:SystemRoot+'\\System32\\shell32.dll,13'; $s.Save()`;
+      await new Promise((resolve, reject) =>
+        execFile(
+          "powershell",
+          ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps],
+          { env: { ...process.env, LNK: STARTUP_LINK, BAT: bat, DIR: path.resolve(".") } },
+          (err) => (err ? reject(new Error("Không tạo được lối tắt khởi động: " + err.message)) : resolve()),
+        ),
+      );
+    } else if (fs.existsSync(STARTUP_LINK)) {
+      fs.unlinkSync(STARTUP_LINK);
+    }
+    res.json({ autostart: autostartEnabled() });
+  }),
+);
+
+// ---- Đăng bài tự động ----
+app.get("/api/automation", (req, res) => {
+  res.json(getAutomation());
+});
+
+app.post(
+  "/api/automation",
+  wrap(async (req, res) => {
+    res.json(updateAutomation(req.body ?? {}));
+  }),
+);
+
+app.post(
+  "/api/automation/run",
+  wrap(async (req, res) => {
+    res.json(await runAutomation());
+  }),
+);
+
 app.get(
   "/api/history",
   wrap(async (req, res) => {
@@ -201,5 +287,6 @@ app.listen(PORT, HOST, async () => {
     exec(cmd, () => {});
   }
   if (!APP_PASSWORD) console.warn("CẢNH BÁO: chưa đặt APP_PASSWORD trong .env - ai truy cập được máy này đều dùng được phần mềm.");
-  if (!aiAvailable()) console.warn("Chưa có ANTHROPIC_API_KEY - tính năng AI viết bài đang tắt.");
+  if (!aiAvailable()) console.warn("Chưa có khóa AI - tính năng AI viết bài đang tắt (nhập ở tab Cài đặt).");
+  startScheduler();
 });

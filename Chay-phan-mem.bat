@@ -13,6 +13,8 @@ if not exist node_modules (
 )
 set LAUNCHER=1
 set OPEN_BROWSER=1
+rem Khi tu chay luc bat may (tham so "an") thi khong mo trinh duyet
+if /i "%~1"=="an" set OPEN_BROWSER=0
 
 :start
 node server.js

@@ -3,6 +3,13 @@
 Mỗi lần phát hành bản mới: tăng số "version" trong package.json và ghi thay đổi lên đầu danh sách dưới đây.
 Phần mềm đã cài sẽ hiển thị phần ghi chú này khi báo có bản mới.
 
+## 1.1.0 - 2026-12-06
+
+- MỚI: Đăng bài tự động mỗi ngày (tab Tự động). AI viết theo danh sách từ khóa; hết từ khóa thì tự chọn chủ đề mới theo web, không trùng bài cũ. Bám theo thông tin doanh nghiệp bạn nhập.
+- MỚI: Email báo cáo sau mỗi lần đăng tự động, kèm link bài hoặc lý do lỗi.
+- MỚI: Tab Cài đặt: nhập khóa AI ngay trong phần mềm, cài email, bật tự chạy khi bật máy.
+- Lỡ giờ đăng (máy tắt) thì đăng bù khi mở phần mềm trong ngày.
+
 ## 1.0.5 - 2026-12-04
 
 - Tự bỏ các đuôi như /wp-login.php, /wp-admin khi dán địa chỉ web.

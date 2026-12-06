@@ -153,3 +153,11 @@ export async function createPost(site, post) {
   const created = await wpRequest(site, "posts", { method: "POST", body });
   return { id: created.id, link: created.link, status: created.status };
 }
+
+// Tiêu đề các bài gần đây (để AI tránh viết trùng).
+export async function recentPostTitles(site, count = 50) {
+  const posts = await wpRequest(site, `posts?per_page=${count}&status=publish,future,draft&_fields=title`);
+  return posts
+    .map((p) => String(p.title?.rendered ?? p.title?.raw ?? "").replace(/<[^>]+>/g, "").trim())
+    .filter(Boolean);
+}

@@ -12,8 +12,10 @@
     <nav>
       <button class="tab active" data-tab="compose">Soạn &amp; đăng bài</button>
       <button class="tab" data-tab="sites">Website</button>
+      <button class="tab" data-tab="auto">Tự động</button>
       <button class="tab" data-tab="history">Lịch sử</button>
       <button class="tab" data-tab="update">Cập nhật <span id="update-dot" class="dot hidden"></span></button>
+      <button class="tab" data-tab="settings">Cài đặt</button>
     </nav>
     <span id="version-badge" class="version"></span>
   </header>
@@ -173,6 +175,126 @@
           <thead><tr><th>Thời gian</th><th>Bài viết</th><th>Website</th><th>Kết quả</th></tr></thead>
           <tbody></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- ============ TỰ ĐỘNG ============ -->
+    <section id="tab-auto" class="panel">
+      <div class="card">
+        <h3>Đăng bài tự động mỗi ngày</h3>
+        <p class="hint">Mỗi ngày vào giờ đã chọn, AI tự viết 1 bài cho mỗi web được chọn, đăng lên web và gửi email báo cho bạn.
+          Phần mềm phải đang mở (máy tính bật). Nếu lỡ giờ, phần mềm sẽ đăng bù ngay khi được mở lại trong ngày.</p>
+        <div id="auto-warn" class="warn-box hidden"></div>
+        <div class="status-box">
+          <div>Trạng thái: <b id="auto-state">...</b></div>
+          <div>Lần đăng tới: <b id="auto-next">...</b></div>
+          <div id="auto-last"></div>
+        </div>
+      </div>
+
+      <form id="auto-form" class="card">
+        <label class="switch-row"><input type="checkbox" name="enabled" id="auto-enabled" /> <b>Bật đăng bài tự động</b></label>
+        <div class="row">
+          <label>Giờ đăng mỗi ngày
+            <input type="time" name="time" required />
+          </label>
+          <label>Cách đăng
+            <select name="status">
+              <option value="publish">Đăng luôn lên web</option>
+              <option value="draft">Lưu nháp để tôi duyệt</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Đăng lên các web</label>
+        <div id="auto-sites" class="checks"></div>
+
+        <label>Danh sách từ khóa (mỗi dòng 1 từ khóa, dùng lần lượt từ trên xuống, mỗi ngày 1 từ khóa cho mỗi web)
+          <textarea name="keywords" rows="6" placeholder="mũ bảo hiểm 3/4 chính hãng&#10;cách chọn size mũ bảo hiểm&#10;mũ bảo hiểm cho trẻ em loại nào tốt"></textarea>
+        </label>
+        <label class="switch-row"><input type="checkbox" name="autoTopic" /> Hết từ khóa thì AI tự chọn chủ đề mới theo nội dung web (không trùng bài cũ)</label>
+
+        <label>Thông tin doanh nghiệp để AI bám theo
+          <textarea name="businessInfo" rows="5" placeholder="Tên cửa hàng, sản phẩm chính, thương hiệu, khu vực bán, hotline, địa chỉ, điểm mạnh...&#10;AI chỉ dùng thông tin ở đây, không tự bịa giá hay số điện thoại."></textarea>
+        </label>
+        <label>Yêu cầu thêm về cách viết
+          <textarea name="notes" rows="2" placeholder="VD: cuối bài kêu gọi gọi hotline, nhắc đến thương hiệu Lion"></textarea>
+        </label>
+        <div class="row">
+          <label>Độ dài bài
+            <select name="length">
+              <option value="ngan">Ngắn (~500 từ)</option>
+              <option value="vua">Vừa (~1000 từ)</option>
+              <option value="dai">Dài (~1800 từ)</option>
+            </select>
+          </label>
+          <label>Giọng văn
+            <select name="tone">
+              <option value="thân thiện, dễ hiểu">Thân thiện</option>
+              <option value="chuyên nghiệp, trang trọng">Chuyên nghiệp</option>
+              <option value="thuyết phục, bán hàng">Bán hàng</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="primary">Lưu cài đặt tự động</button>
+        <button type="button" class="primary secondary" id="auto-run">Đăng 1 bài ngay để thử</button>
+        <span id="auto-msg" class="msg"></span>
+        <p class="hint">Từ khóa đã viết: <span id="auto-used">0</span></p>
+      </form>
+    </section>
+
+    <!-- ============ CÀI ĐẶT ============ -->
+    <section id="tab-settings" class="panel">
+      <form id="ai-key-form" class="card">
+        <h3>Khóa AI (bắt buộc để AI viết bài)</h3>
+        <p>Khóa hiện tại: <b id="ai-key-current">chưa có</b></p>
+        <label>Dán khóa mới (bắt đầu bằng sk-ant-)
+          <input name="anthropicApiKey" type="password" autocomplete="off" placeholder="sk-ant-..." />
+        </label>
+        <button type="submit" class="primary">Lưu khóa</button>
+        <span id="ai-key-msg" class="msg"></span>
+        <details class="hint">
+          <summary>Lấy khóa AI ở đâu?</summary>
+          <ol>
+            <li>Vào <b>platform.claude.com</b>, đăng ký tài khoản.</li>
+            <li>Vào <b>Billing</b> nạp tiền (tính theo lượt dùng, mỗi bài thường vài nghìn đồng).</li>
+            <li>Vào <b>API Keys</b> → <b>Create Key</b>, sao chép khóa và dán vào ô trên.</li>
+          </ol>
+        </details>
+      </form>
+
+      <form id="email-form" class="card">
+        <h3>Email báo cáo</h3>
+        <p class="hint">Phần mềm gửi email cho bạn mỗi lần đăng bài tự động xong (kèm link bài) hoặc khi bị lỗi. Dùng một tài khoản Gmail để gửi.</p>
+        <div class="row">
+          <label>Gmail dùng để gửi
+            <input name="smtpUser" type="email" placeholder="tencuaban@gmail.com" />
+          </label>
+          <label>Mật khẩu ứng dụng của Gmail
+            <input name="smtpPass" type="password" autocomplete="new-password" placeholder="16 ký tự (để trống = giữ nguyên)" />
+          </label>
+        </div>
+        <label>Gửi báo cáo tới email
+          <input name="to" type="email" placeholder="email nhận báo cáo (có thể là chính Gmail trên)" />
+        </label>
+        <button type="submit" class="primary">Lưu</button>
+        <button type="button" class="primary secondary" id="email-test">Gửi thử email</button>
+        <span id="email-msg" class="msg"></span>
+        <details class="hint">
+          <summary>Lấy "Mật khẩu ứng dụng" của Gmail ở đâu?</summary>
+          <ol>
+            <li>Gmail cần bật <b>Xác minh 2 bước</b>: vào myaccount.google.com → Bảo mật.</li>
+            <li>Mở trang <b>myaccount.google.com/apppasswords</b>.</li>
+            <li>Đặt tên "Dang bai web", bấm <b>Tạo</b>, sao chép dãy 16 ký tự và dán vào ô trên.</li>
+          </ol>
+          <p>Đây không phải mật khẩu Gmail thường.</p>
+        </details>
+      </form>
+
+      <div class="card" id="autostart-card">
+        <h3>Tự chạy khi bật máy</h3>
+        <label class="switch-row"><input type="checkbox" id="autostart" /> Tự mở phần mềm (thu nhỏ) mỗi khi bật máy tính, để đăng bài tự động không bị lỡ</label>
+        <span id="autostart-msg" class="msg"></span>
       </div>
     </section>
 

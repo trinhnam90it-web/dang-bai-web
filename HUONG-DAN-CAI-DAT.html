@@ -131,9 +131,10 @@
 <nav class="toc">
   <a href="#cai-dat">1. Cài đặt</a>
   <a href="#su-dung">2. Sử dụng</a>
-  <a href="#cap-nhat">3. Cập nhật</a>
-  <a href="#khoa-ai">4. Khóa AI</a>
-  <a href="#loi">5. Xử lý lỗi</a>
+  <a href="#tu-dong">3. Đăng tự động</a>
+  <a href="#cap-nhat">4. Cập nhật</a>
+  <a href="#khoa-ai">5. Khóa AI</a>
+  <a href="#loi">6. Xử lý lỗi</a>
 </nav>
 
 <main>
@@ -249,8 +250,70 @@
     <p>Bài đã đăng được ghi lại ở tab <b>Lịch sử</b>.</p>
   </section>
 
+  <section id="tu-dong">
+    <h2>Phần 3. Đăng bài tự động mỗi ngày</h2>
+    <p>Mỗi ngày vào giờ bạn chọn, AI tự viết 1 bài chuẩn SEO cho mỗi web, đăng lên web và gửi email báo cho bạn kèm link bài.</p>
+    <div class="warn">Phần mềm phải <b>đang mở</b> (máy tính bật) thì mới đăng được. Nếu lỡ giờ, phần mềm sẽ đăng bù ngay khi bạn mở lại trong ngày. Nên bật <b>"Tự chạy khi bật máy"</b> ở Bước 3.</div>
+
+    <div class="step">
+      <div class="num">1</div>
+      <div class="step-body">
+        <h3>Nhập khóa AI (bắt buộc)</h3>
+        <ol>
+          <li>Lấy khóa AI theo <a href="#khoa-ai">Phần 5</a>.</li>
+          <li>Trong phần mềm, vào tab <b>Cài đặt</b>, dán khóa vào ô <b>Khóa AI</b> và bấm <b class="btn">Lưu khóa</b>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div class="step-body">
+        <h3>Cài email báo cáo (nên làm)</h3>
+        <ol>
+          <li>Gmail của bạn cần bật <b>Xác minh 2 bước</b>: vào <a href="https://myaccount.google.com/security" target="_blank" rel="noopener">myaccount.google.com/security</a>.</li>
+          <li>Mở <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>, đặt tên <code>Dang bai web</code>, bấm <b class="btn">Tạo</b> và sao chép dãy 16 ký tự.</li>
+          <li>Trong phần mềm, vào tab <b>Cài đặt</b>, mục <b>Email báo cáo</b>:
+            <ul>
+              <li><b>Gmail dùng để gửi:</b> địa chỉ Gmail của bạn.</li>
+              <li><b>Mật khẩu ứng dụng của Gmail:</b> dãy 16 ký tự vừa tạo (không phải mật khẩu Gmail thường).</li>
+              <li><b>Gửi báo cáo tới email:</b> email bạn muốn nhận báo cáo.</li>
+            </ul>
+          </li>
+          <li>Bấm <b class="btn">Lưu</b>, rồi <b class="btn">Gửi thử email</b>. Kiểm tra hộp thư, kể cả mục Spam.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div class="step-body">
+        <h3>Bật tự chạy khi bật máy</h3>
+        <p>Trong tab <b>Cài đặt</b>, tích ô <b>"Tự mở phần mềm khi bật máy tính"</b>. Từ đó, mỗi lần bật máy phần mềm tự chạy (thu nhỏ dưới thanh tác vụ), không cần mở tay.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">4</div>
+      <div class="step-body">
+        <h3>Cài đặt lịch đăng</h3>
+        <p>Vào tab <b>Tự động</b> và điền:</p>
+        <ol>
+          <li><b>Giờ đăng mỗi ngày</b>, ví dụ 08:00.</li>
+          <li><b>Cách đăng:</b> "Đăng luôn lên web", hoặc "Lưu nháp để tôi duyệt" nếu muốn đọc trước.</li>
+          <li><b>Đăng lên các web:</b> tích chọn web.</li>
+          <li><b>Danh sách từ khóa:</b> mỗi dòng 1 từ khóa bạn muốn lên top Google. Mỗi ngày dùng 1 từ khóa, từ trên xuống.</li>
+          <li>Tích <b>"Hết từ khóa thì AI tự chọn chủ đề"</b> để AI tự tìm chủ đề mới, không trùng bài cũ.</li>
+          <li><b>Thông tin doanh nghiệp:</b> tên cửa hàng, sản phẩm, thương hiệu, khu vực, hotline, địa chỉ… AI chỉ dùng thông tin ở đây, không tự bịa giá hay số điện thoại.</li>
+          <li>Tích <b>"Bật đăng bài tự động"</b> rồi bấm <b class="btn">Lưu cài đặt tự động</b>.</li>
+        </ol>
+        <div class="ok">Muốn xem thử ngay: bấm <b class="btn">Đăng 1 bài ngay để thử</b>. Mất khoảng 1-3 phút, xong sẽ hiện link bài vừa đăng.</div>
+      </div>
+    </div>
+  </section>
+
   <section id="cap-nhat">
-    <h2>Phần 3. Cập nhật phiên bản mới</h2>
+    <h2>Phần 4. Cập nhật phiên bản mới</h2>
     <ul>
       <li>Phiên bản đang dùng hiển thị ở góc phải trên cùng phần mềm, ví dụ <b>Phiên bản 1.0.1</b>.</li>
       <li>Mỗi lần mở, phần mềm tự kiểm tra bản mới. Nếu có, một <b>dải màu vàng</b> hiện ra báo "Đã có phiên bản mới".</li>
@@ -266,19 +329,18 @@
   </section>
 
   <section id="khoa-ai">
-    <h2>Phần 4. Lấy khóa AI (không bắt buộc)</h2>
-    <p>Chỉ cần khi muốn dùng tính năng <b>"Nhờ AI viết bài"</b>.</p>
+    <h2>Phần 5. Lấy khóa AI</h2>
+    <p>Cần khi muốn dùng <b>"Nhờ AI viết bài"</b> hoặc <b>đăng bài tự động</b>.</p>
     <ol>
       <li>Vào <a href="https://platform.claude.com" target="_blank" rel="noopener">platform.claude.com</a> và đăng ký tài khoản.</li>
       <li>Nạp tiền vào mục <b>Billing</b>. Dịch vụ tính phí theo lượt dùng, mỗi bài viết thường tốn vài nghìn đồng.</li>
       <li>Vào mục <b>API Keys</b>, bấm <b class="btn">Create Key</b> và sao chép khóa (bắt đầu bằng <code>sk-ant-</code>).</li>
-      <li>Chạy lại <b>CAI-DAT.bat</b>, dán khóa ở câu hỏi số 2. Các câu khác nhấn <kbd>Enter</kbd> để giữ nguyên.</li>
-      <li>Tắt và mở lại phần mềm.</li>
+      <li>Trong phần mềm, vào tab <b>Cài đặt</b>, dán khóa vào ô <b>Khóa AI</b> và bấm <b class="btn">Lưu khóa</b>.</li>
     </ol>
   </section>
 
   <section id="loi">
-    <h2>Phần 5. Xử lý lỗi thường gặp</h2>
+    <h2>Phần 6. Xử lý lỗi thường gặp</h2>
     <table>
       <tr><th>Hiện tượng</th><th>Cách xử lý</th></tr>
       <tr><td>Lúc cài báo chữ đỏ <code>npm error</code> (ví dụ EBADF)</td><td>Thư mục phần mềm đang nằm trong Google Drive / OneDrive. Giải nén lại vào <code>C:\dang-bai-web</code> rồi chạy lại <b>CAI-DAT.bat</b>.</td></tr>
@@ -287,7 +349,9 @@
       <tr><td>Quên mật khẩu vào phần mềm</td><td>Mở file <b>.env</b> trong thư mục phần mềm bằng Notepad, xem hoặc sửa dòng <code>APP_PASSWORD=</code>, rồi mở lại phần mềm.</td></tr>
       <tr><td>Thêm web báo lỗi <b>401</b> hoặc <b>403</b></td><td>Kiểm tra lại tên đăng nhập và mật khẩu ứng dụng. Plugin bảo mật (Wordfence, iThemes…) có thể đang chặn REST API.</td></tr>
       <tr><td>Thêm web báo lỗi <b>404</b></td><td>Địa chỉ web sai, hoặc REST API của WordPress bị tắt.</td></tr>
-      <tr><td>AI báo "Khóa ANTHROPIC_API_KEY không đúng"</td><td>Kiểm tra lại khóa, hoặc tài khoản đã hết tiền.</td></tr>
+      <tr><td>AI báo "Khóa AI không đúng" hoặc "hết tiền"</td><td>Kiểm tra lại khóa ở tab Cài đặt, hoặc nạp thêm tiền ở platform.claude.com (Billing).</td></tr>
+      <tr><td>Gửi thử email báo "Gmail từ chối đăng nhập"</td><td>Phải dùng Mật khẩu ứng dụng 16 ký tự của Google (xem Phần 3, Bước 2), không phải mật khẩu Gmail.</td></tr>
+      <tr><td>Đến giờ mà không thấy bài tự đăng</td><td>Kiểm tra máy có bật và phần mềm có mở không. Vào tab Tự động xem "Lần chạy gần nhất" có báo lỗi không.</td></tr>
       <tr><td>Báo cổng 3000 đang bận</td><td>Có thể phần mềm đã mở sẵn ở một cửa sổ khác. Hoặc sửa <code>PORT=3001</code> trong file .env.</td></tr>
     </table>
     <div class="warn"><b>Lưu ý bảo mật:</b> không gửi file <b>.env</b> và thư mục <b>data</b> cho người khác. Hai nơi này chứa mật khẩu các website của bạn.</div>

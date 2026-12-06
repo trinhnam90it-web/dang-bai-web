@@ -35,6 +35,8 @@ document.querySelectorAll(".tab").forEach((btn) => {
     document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b === btn));
     document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${btn.dataset.tab}`));
     if (btn.dataset.tab === "history") loadHistory();
+    if (btn.dataset.tab === "auto") loadAutomation();
+    if (btn.dataset.tab === "settings") loadSettings();
   });
 });
 
@@ -310,6 +312,180 @@ async function loadHistory() {
     )
     .join("");
 }
+
+// ---------------- Tự động ----------------
+let autoTimer = null;
+
+function renderAutoStatus(a, settings) {
+  $("#auto-state").textContent = a.running ? "Đang viết và đăng bài..." : a.enabled ? "Đang bật" : "Đang tắt";
+  $("#auto-next").textContent = a.nextRun;
+  $("#auto-used").textContent = a.usedKeywords.length;
+  const last = a.lastRun;
+  $("#auto-last").innerHTML = last
+    ? `Lần chạy gần nhất (${esc(new Date(last.time).toLocaleString("vi-VN"))}):<ul>${last.results
+        .map((r) =>
+          r.ok
+            ? `<li class="ok">✔ ${esc(r.siteName)}: <a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.title)}</a></li>`
+            : `<li class="err">✘ ${esc(r.siteName)}: ${esc(r.error)}</li>`,
+        )
+        .join("")}</ul>${last.emailError ? `<div class="err">Không gửi được email: ${esc(last.emailError)}</div>` : ""}`
+    : "";
+  const warns = [];
+  if (settings && !settings.aiOk) warns.push('Chưa có <b>khóa AI</b> → vào tab <b>Cài đặt</b> để nhập.');
+  if (settings && !settings.email.hasPassword) warns.push("Chưa cài <b>email báo cáo</b> → vào tab <b>Cài đặt</b> (không bắt buộc).");
+  if (!sites.length) warns.push("Chưa có website nào → vào tab <b>Website</b> để thêm.");
+  $("#auto-warn").innerHTML = warns.join("<br>");
+  $("#auto-warn").classList.toggle("hidden", !warns.length);
+}
+
+async function loadAutomation() {
+  const [a, s] = await Promise.all([api("/api/automation"), api("/api/settings")]);
+  const f = $("#auto-form");
+  f.enabled.checked = a.enabled;
+  f.time.value = a.time;
+  f.status.value = a.status;
+  f.keywords.value = a.keywords.join("\n");
+  f.autoTopic.checked = a.autoTopic;
+  f.businessInfo.value = a.businessInfo;
+  f.notes.value = a.notes;
+  f.length.value = a.length;
+  f.tone.value = a.tone;
+  $("#auto-sites").innerHTML = sites.length
+    ? sites
+        .map(
+          (site) =>
+            `<label><input type="checkbox" value="${esc(site.id)}" ${a.siteIds.includes(site.id) ? "checked" : ""} /> ${esc(site.name)}</label>`,
+        )
+        .join("")
+    : `<span class="hint">Chưa có website nào.</span>`;
+  renderAutoStatus(a, { ...s, aiOk: Boolean(s.anthropicApiKey || s.anthropicFromEnv) });
+  clearInterval(autoTimer);
+  if (a.running) autoTimer = setInterval(refreshAutoStatus, 5000);
+}
+
+async function refreshAutoStatus() {
+  const a = await api("/api/automation").catch(() => null);
+  if (!a) return;
+  renderAutoStatus(a);
+  if (!a.running) clearInterval(autoTimer);
+}
+
+function autoFormData() {
+  const f = $("#auto-form");
+  return {
+    enabled: f.enabled.checked,
+    time: f.time.value,
+    status: f.status.value,
+    keywords: f.keywords.value.split("\n"),
+    autoTopic: f.autoTopic.checked,
+    businessInfo: f.businessInfo.value,
+    notes: f.notes.value,
+    length: f.length.value,
+    tone: f.tone.value,
+    siteIds: [...document.querySelectorAll("#auto-sites input:checked")].map((c) => c.value),
+  };
+}
+
+$("#auto-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("#auto-msg");
+  try {
+    const a = await api("/api/automation", { method: "POST", body: autoFormData() });
+    setMsg(msg, a.enabled ? `Đã lưu. Phần mềm sẽ tự đăng bài mỗi ngày lúc ${a.time}.` : "Đã lưu (tự động đang tắt).", true);
+    renderAutoStatus(a);
+  } catch (err) {
+    setMsg(msg, err.message, false);
+  }
+});
+
+$("#auto-run").addEventListener("click", async () => {
+  const msg = $("#auto-msg");
+  const btn = $("#auto-run");
+  const data = autoFormData();
+  if (!data.siteIds.length) return setMsg(msg, "Hãy chọn ít nhất 1 website.", false);
+  if (!confirm(`AI sẽ viết và đăng ngay 1 bài lên ${data.siteIds.length} website. Tiếp tục?`)) return;
+  btn.disabled = true;
+  setMsg(msg, "AI đang viết và đăng bài, mất khoảng 1-3 phút cho mỗi web...", true);
+  try {
+    await api("/api/automation", { method: "POST", body: { ...data, enabled: data.enabled } });
+    const run = await api("/api/automation/run", { method: "POST" });
+    const okCount = run.results.filter((r) => r.ok).length;
+    setMsg(msg, okCount ? `Xong! Đã đăng ${okCount} bài.` : "Đăng bài bị lỗi, xem chi tiết ở trên.", okCount > 0);
+  } catch (err) {
+    setMsg(msg, err.message, false);
+  } finally {
+    btn.disabled = false;
+    loadAutomation();
+  }
+});
+
+// ---------------- Cài đặt ----------------
+async function loadSettings() {
+  const s = await api("/api/settings");
+  $("#ai-key-current").textContent = s.anthropicApiKey || (s.anthropicFromEnv ? "đang dùng khóa trong file .env" : "chưa có");
+  const f = $("#email-form");
+  f.smtpUser.value = s.email.smtpUser;
+  f.to.value = s.email.to;
+  f.smtpPass.value = "";
+  f.smtpPass.placeholder = s.email.hasPassword ? "đã lưu (để trống = giữ nguyên)" : "16 ký tự";
+  $("#autostart-card").classList.toggle("hidden", !s.isWindows);
+  $("#autostart").checked = s.autostart;
+}
+
+$("#ai-key-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const key = e.target.anthropicApiKey.value.trim();
+  const msg = $("#ai-key-msg");
+  if (!key.startsWith("sk-ant-")) return setMsg(msg, "Khóa AI phải bắt đầu bằng sk-ant-", false);
+  try {
+    await api("/api/settings", { method: "POST", body: { anthropicApiKey: key } });
+    e.target.reset();
+    setMsg(msg, "Đã lưu khóa AI.", true);
+    $("#ai-btn").disabled = false;
+    $("#ai-off").classList.add("hidden");
+    loadSettings();
+  } catch (err) {
+    setMsg(msg, err.message, false);
+  }
+});
+
+$("#email-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  try {
+    await api("/api/settings", {
+      method: "POST",
+      body: { email: { smtpUser: f.smtpUser.value, smtpPass: f.smtpPass.value, to: f.to.value } },
+    });
+    setMsg($("#email-msg"), "Đã lưu. Bấm \"Gửi thử email\" để kiểm tra.", true);
+    loadSettings();
+  } catch (err) {
+    setMsg($("#email-msg"), err.message, false);
+  }
+});
+
+$("#email-test").addEventListener("click", async () => {
+  const msg = $("#email-msg");
+  setMsg(msg, "Đang gửi...", true);
+  try {
+    await api("/api/settings/test-email", { method: "POST" });
+    setMsg(msg, "Đã gửi! Kiểm tra hộp thư (cả mục Spam).", true);
+  } catch (err) {
+    setMsg(msg, err.message, false);
+  }
+});
+
+$("#autostart").addEventListener("change", async (e) => {
+  const msg = $("#autostart-msg");
+  try {
+    const r = await api("/api/autostart", { method: "POST", body: { enable: e.target.checked } });
+    e.target.checked = r.autostart;
+    setMsg(msg, r.autostart ? "Đã bật: phần mềm sẽ tự mở khi bật máy." : "Đã tắt.", true);
+  } catch (err) {
+    e.target.checked = !e.target.checked;
+    setMsg(msg, err.message, false);
+  }
+});
 
 // ---------------- Cập nhật ----------------
 async function checkUpdate({ silent = false } = {}) {
