@@ -34,8 +34,16 @@ Cập nhật lên bản mới: trong phần mềm, vào tab **Cập nhật** và
 - Báo cáo qua **email Gmail** (Mật khẩu ứng dụng của Google). Khóa AI và email nhập ở tab **Cài đặt**, lưu trong `data/settings.json`.
 - Chỉ chạy khi phần mềm đang mở. Có tùy chọn tự chạy khi bật Windows (lối tắt trong thư mục Startup, tham số `an` = không mở trình duyệt).
 - Code: `src/automation.js` (lịch + chạy), `src/ai.js` (`pickTopic`, `writeArticle`), `src/notify.js` (email), `src/settings.js`.
-- **CHƯA LÀM: đăng lên Google Maps (Google Business Profile).** Chủ dự án muốn có. Cần Google duyệt quyền dùng Business Profile API (đăng ký dự án Google Cloud + xin quyền), hoặc dùng dịch vụ trung gian. Hỏi lại chủ dự án trước khi làm.
+- Phần mềm máy tính này CHƯA đăng được Google Maps. Việc đăng Google Maps / Facebook / web đã chuyển sang công cụ online (xem mục dưới).
 - Web chính: mubaohiemlion.com (mũ bảo hiểm thương hiệu Lion).
+
+## Công cụ online "Công cụ Nam Hồng" (artifact trên claude.ai) – tab "3. Đăng bài"
+
+- Từ 2026-12-07, chủ dự án đăng bài qua tab **Đăng bài** trong artifact "Công cụ Nam Hồng" (slug 23b4ab65-e004-46be-ae95-892da7586025), không cần cài gì.
+- Đăng qua **Windsor.ai** (connector trong claude.ai). Mỗi nơi đăng phải kết nối trong Windsor: Google Maps (google_my_business, 5 điểm) và Facebook (facebook_organic, 5 fanpage) đã kết nối; web WordPress (connector `wordpress`, nhập domain + user + Mật khẩu ứng dụng) CHƯA kết nối lúc ghi.
+- AI viết bài bằng capability `sample` (không cần khóa API). Ảnh phải là link https công khai (lấy từ WordPress Media → Sao chép URL) vì Windsor không nhận file tải lên từ trang.
+- Đăng xong tự ghi một dòng loại "Đăng bài" vào Báo cáo công việc.
+- Gói Windsor.ai của chủ dự án đang là dùng thử (trial). Gói Basic giới hạn 3 nguồn dữ liệu; đang dùng 3 (Facebook, Google Maps, TikTok), thêm WordPress là 4.
 
 ## Phát hành bản mới (việc của Claude)
 
