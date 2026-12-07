@@ -40,7 +40,7 @@ Cập nhật lên bản mới: trong phần mềm, vào tab **Cập nhật** và
 ## Công cụ online "Công cụ Nam Hồng" (artifact trên claude.ai) – tab "3. Đăng bài"
 
 - Từ 2026-12-07, chủ dự án đăng bài qua tab **Đăng bài** trong artifact "Công cụ Nam Hồng" (slug 23b4ab65-e004-46be-ae95-892da7586025), không cần cài gì.
-- Đăng qua **Windsor.ai** (connector trong claude.ai). Mỗi nơi đăng phải kết nối trong Windsor: Google Maps (google_my_business, 5 điểm) và Facebook (facebook_organic, 5 fanpage) đã kết nối; web WordPress (connector `wordpress`, nhập domain + user + Mật khẩu ứng dụng) CHƯA kết nối lúc ghi.
+- Đăng qua **Windsor.ai** (connector trong claude.ai). Mỗi nơi đăng phải kết nối trong Windsor: Google Maps (google_my_business, 5 điểm) và Facebook (facebook_organic, 5 fanpage) đã kết nối; web WordPress (connector `wordpress`, nhập domain + user + Mật khẩu ứng dụng) đã kết nối 4 web ngày 2026-12-07 (mubaohiemquatang.com.vn, mubaohiemlion.com, kikivn.com, lionhelmet.vn).
 - AI viết bài bằng capability `sample` (không cần khóa API). Ảnh phải là link https công khai (lấy từ WordPress Media → Sao chép URL) vì Windsor không nhận file tải lên từ trang.
 - Đăng xong tự ghi một dòng loại "Đăng bài" vào Báo cáo công việc.
 - Gói Windsor.ai của chủ dự án đang là dùng thử (trial). Gói Basic giới hạn 3 nguồn dữ liệu; đang dùng 3 (Facebook, Google Maps, TikTok), thêm WordPress là 4.
@@ -61,3 +61,4 @@ Cập nhật lên bản mới: trong phần mềm, vào tab **Cập nhật** và
 | 2026-12-04 | Thêm web báo "Failed to fetch" | Cửa sổ đen (phần mềm) đã tắt khi đang dùng; đồng thời người dùng nhập mật khẩu đăng nhập WordPress thay vì Mật khẩu ứng dụng | Mở lại phần mềm. Tạo Mật khẩu ứng dụng trong WordPress (Thành viên → Hồ sơ). Từ bản 1.0.4, phần mềm báo rõ cả hai trường hợp |
 | 2026-12-04 | Thêm web báo "không trả về dữ liệu WordPress hợp lệ" | Ô Địa chỉ web nhập kèm đuôi `/wp-login.php` | Nhập địa chỉ trang chủ `https://tenmien.com`. Từ bản 1.0.5, phần mềm tự bỏ đuôi này |
 | 2026-12-04 | Trình duyệt báo "localhost đã từ chối kết nối" (ERR_CONNECTION_REFUSED) | Phần mềm chưa chạy: cửa sổ đen đã bị đóng, hoặc phần mềm lỗi khi khởi động | Mở bằng biểu tượng trên Desktop, giữ cửa sổ đen, đợi 5 giây rồi tải lại trang. Vẫn lỗi thì xem lỗi ghi trong cửa sổ đen |
+| 2026-12-07 | Windsor.ai báo "the domain does not resolve" với mubaohiemlion.com, lionhelmet.vn, mubaohiemquatang.com.vn; riêng kikivn.com đọc được | Máy chủ Windsor (ở nước ngoài) không tra được tên miền, dù web vẫn mở bình thường ở Việt Nam. Nghi do cài đặt DNS của tên miền/nhà cung cấp hosting | Kiểm tra DNS toàn cầu tại dnschecker.org; nhờ bên hosting/tên miền sửa DNS cho phân giải được từ nước ngoài, hoặc hỏi hỗ trợ Windsor |
